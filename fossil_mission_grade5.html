@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عملیات کشف فسیل‌ها | علوم پنجم</title>
+<style>
+:root{--navy:#17364b;--teal:#16877f;--gold:#e9b84e;--ink:#263d4d;--muted:#71838d;--green:#2d9665;--red:#d65a5a;--line:#dce8e9}
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,"Segoe UI",sans-serif;color:var(--ink);background:linear-gradient(145deg,#e9f4f3,#f8f5ed);min-height:100vh}button{font:inherit;cursor:pointer}
+.app{max-width:980px;margin:auto;padding:16px}.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 18px;margin-bottom:18px}
+.brand{display:flex;align-items:center;gap:12px}.brand-icon{width:46px;height:46px;border-radius:14px;background:var(--navy);color:white;display:grid;place-items:center;font-size:25px}.brand small{display:block;color:var(--muted);margin-bottom:4px}.brand strong{color:var(--navy)}.grade{background:#edf6f5;color:var(--teal);padding:8px 12px;border-radius:30px;font-size:12px;font-weight:bold}
+.screen{display:none}.screen.active{display:block;animation:show .3s ease}.hidden{display:none!important}@keyframes show{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hero{background:linear-gradient(125deg,#17364b,#286d82);color:white;padding:32px;border-radius:24px;display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:16px}.eyebrow{color:#f4d37f;font-weight:bold;font-size:14px}.hero h1{font-size:clamp(27px,5vw,42px);line-height:1.6;margin:12px 0}.hero p{line-height:2;color:#e0eeee}.hero-art{text-align:center;font-size:clamp(80px,15vw,140px);animation:float 3s ease-in-out infinite}@keyframes float{50%{transform:translateY(-9px)}}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.tag{background:#ffffff20;border:1px solid #ffffff30;padding:7px 11px;border-radius:30px;font-size:12px}.buttons{display:flex;gap:10px;flex-wrap:wrap}
+.btn{border:0;border-radius:13px;padding:13px 20px;min-height:48px;font-weight:bold;transition:.2s}.btn:hover:not(:disabled){transform:translateY(-2px)}.btn:disabled{opacity:.45;cursor:not-allowed}.primary{background:var(--gold);color:#243a49}.teal{background:var(--teal);color:white}.secondary{background:white;color:var(--navy);border:1px solid var(--line)}
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}.info-card,.panel,.game-header,.question-card,.result{background:white;border:1px solid var(--line);border-radius:20px;padding:20px}.info-card{text-align:center}.info-card .emoji{font-size:30px}.info-card strong{display:block;color:var(--navy);margin:8px}.info-card small{color:var(--muted);line-height:1.8}
+.panel h2{color:var(--navy);margin-top:0}.guide-list{display:grid;gap:12px;margin:20px 0}.guide-item{display:flex;gap:12px;align-items:flex-start;background:#f5f9f8;padding:14px;border-radius:14px;line-height:1.9}.number{width:32px;height:32px;flex:none;border-radius:50%;background:var(--teal);color:white;display:grid;place-items:center;font-weight:bold}
+.game-header{margin-bottom:14px}.game-top{display:flex;justify-content:space-between;gap:14px;align-items:flex-start}.mission-label{color:var(--teal);font-weight:bold;font-size:13px}.game-header h2{color:var(--navy);margin:8px 0}.game-header p{color:var(--muted);line-height:1.9;margin:0}.stats{display:flex;gap:8px}.stat{background:#f1f7f6;padding:10px 14px;border-radius:12px;text-align:center;min-width:90px}.stat small{display:block;color:var(--muted);margin-bottom:5px}.stat strong{font-size:19px;color:var(--navy)}
+.progress-info{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin:16px 0 8px}.progress-track{height:10px;background:#e8eeee;border-radius:30px;overflow:hidden}.progress-bar{height:100%;width:0;background:linear-gradient(90deg,var(--teal),#71c7aa);transition:width .35s}
+.question-card{margin-top:14px}.kicker{display:inline-block;background:#fff5dc;color:#946a14;padding:7px 12px;border-radius:30px;font-size:13px;font-weight:bold}.question-card h3{font-size:20px;color:var(--navy);line-height:2;margin:16px 0}.options{display:grid;grid-template-columns:1fr 1fr;gap:10px}.option{background:#f7faf9;border:2px solid #e4eded;border-radius:14px;padding:14px;text-align:right;min-height:60px;line-height:1.8;color:var(--ink)}.option:hover:not(:disabled){border-color:var(--teal);background:#eef9f6}.option:disabled{cursor:default;opacity:1}.option.correct{border-color:var(--green);background:#e9f7ef;color:#176a44}.option.incorrect{border-color:var(--red);background:#fff0f0;color:#a42c2c}
+.feedback{margin-top:16px;padding:15px;border-radius:14px;line-height:2}.feedback.success{background:#eaf7ef;border-right:5px solid var(--green);color:#195f40}.feedback.error{background:#fff4e7;border-right:5px solid var(--gold);color:#78520e}.actions{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:18px}
+.result{text-align:center;padding:30px 20px}.medal{font-size:76px}.result h2{color:var(--navy)}.final-score{font-size:42px;color:var(--teal);font-weight:bold;margin:15px}.result-stats{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:18px}.result-stat{background:#f0f7f5;padding:13px 20px;border-radius:14px;line-height:1.9}.result-message{max-width:600px;margin:18px auto;background:#fff8e9;padding:15px;border-radius:14px;line-height:2}.footer{text-align:center;color:#84949b;font-size:12px;padding:20px}
+@media(max-width:680px){.app{padding:10px}.hero{grid-template-columns:1fr;padding:22px}.hero-art{font-size:85px}.info-grid{grid-template-columns:1fr}.game-top{flex-direction:column}.stats{width:100%}.stat{flex:1}.options{grid-template-columns:1fr}.question-card h3{font-size:18px}.actions .btn{flex:1}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="topbar"><div class="brand"><div class="brand-icon">🦴</div><div><small>آزمایشگاه علوم و اکتشاف</small><strong>عملیات کشف فسیل‌ها</strong></div></div><span class="grade">پایه پنجم ابتدایی</span></header>
+
+<section id="startScreen" class="screen active">
+<div class="hero"><div><div class="eyebrow">🔎 یک مأموریت علمی هیجان‌انگیز</div><h1>راز فسیل‌های باستانی</h1><p>سلام کاوشگر جوان! آثار شگفت‌انگیزی از جانداران گذشته در دل زمین پنهان شده‌اند. آماده‌ای با کمک دانش و دقت خود آن‌ها را کشف کنی؟</p><div class="tags"><span class="tag">۴ مأموریت علمی</span><span class="tag">۸ پرسش آموزشی</span><span class="tag">۸۰ امتیاز</span></div><div class="buttons"><button class="btn primary" id="startBtn">🚀 شروع مأموریت</button><button class="btn secondary" id="guideBtn">📖 راهنمای بازی</button></div></div><div class="hero-art" aria-hidden="true">🦕</div></div>
+<div class="info-grid"><div class="info-card"><div class="emoji">🦴</div><strong>کشف فسیل‌ها</strong><small>با باقی‌مانده‌ها و آثار جانداران گذشته آشنا شو.</small></div><div class="info-card"><div class="emoji">⛏️</div><strong>کاوش علمی</strong><small>لایه‌های زمین و شرایط تشکیل فسیل را بررسی کن.</small></div><div class="info-card"><div class="emoji">🏆</div><strong>کسب امتیاز</strong><small>با پاسخ‌های درست به یک کاوشگر حرفه‌ای تبدیل شو.</small></div></div>
+</section>
+
+<section id="guideScreen" class="screen"><div class="panel"><h2>📖 راهنمای کاوشگر جوان</h2><p>قبل از شروع مأموریت، این نکات را بخوان:</p><div class="guide-list">
+<div class="guide-item"><span class="number">۱</span><div><strong>به سؤال‌ها دقت کن.</strong><br>در هر مرحله یک پرسش علمی نمایش داده می‌شود.</div></div>
+<div class="guide-item"><span class="number">۲</span><div><strong>یکی از چهار گزینه را انتخاب کن.</strong><br>فقط یک گزینه پاسخ صحیح است.</div></div>
+<div class="guide-item"><span class="number">۳</span><div><strong>بازخورد آموزشی را بخوان.</strong><br>بعد از هر پاسخ، توضیح علمی نمایش داده می‌شود.</div></div>
+<div class="guide-item"><span class="number">۴</span><div><strong>امتیاز جمع‌آوری کن.</strong><br>هر پاسخ صحیح ۱۰ امتیاز دارد.</div></div>
+<div class="guide-item"><span class="number">۵</span><div><strong>مأموریت را به پایان برسان.</strong><br>در پایان، نتیجه و امتیاز نهایی خود را مشاهده می‌کنی.</div></div></div><button class="btn teal" id="guideBackBtn">بازگشت به صفحه شروع</button></div></section>
+
+<section id="gameScreen" class="screen">
+<div class="game-header"><div class="game-top"><div><div class="mission-label" id="missionCounter">مأموریت ۱ از ۴</div><h2 id="missionTitle"></h2><p id="missionIntro"></p></div><div class="stats"><div class="stat"><small>امتیاز</small><strong id="scoreValue">۰</strong></div><div class="stat"><small>پاسخ صحیح</small><strong id="correctValue">۰</strong></div></div></div><div class="progress-info"><span>پیشرفت مأموریت</span><span id="progressText">۰ از ۸ پرسش</span></div><div class="progress-track"><div class="progress-bar" id="progressBar"></div></div></div>
+<div class="question-card"><span class="kicker" id="questionNumber">پرسش ۱</span><h3 id="questionText"></h3><div class="options" id="options"></div><div id="feedback" class="feedback hidden" aria-live="polite"></div><div class="actions"><button class="btn secondary" id="restartGameBtn">شروع دوباره</button><button class="btn teal" id="nextBtn" disabled>سؤال بعدی ←</button></div></div>
+</section>
+
+<section id="resultScreen" class="screen"><div class="result"><div class="medal" id="medal">🏆</div><h2>مأموریت به پایان رسید!</h2><p>تبریک می‌گوییم، کاوشگر جوان!</p><div class="final-score" id="finalScore">۰ از ۸۰</div><div class="result-stats"><div class="result-stat"><strong id="finalCorrect">۰</strong><br>پاسخ صحیح</div><div class="result-stat"><strong id="finalWrong">۰</strong><br>پاسخ نادرست</div><div class="result-stat"><strong id="finalPercent">۰٪</strong><br>درصد موفقیت</div></div><div class="result-message" id="resultMessage"></div><div class="buttons" style="justify-content:center"><button class="btn teal" id="playAgainBtn">🔄 انجام دوباره مأموریت</button><button class="btn secondary" id="homeBtn">بازگشت به صفحه اول</button></div></div></section>
+<footer class="footer">بازی آموزشی علوم پنجم ابتدایی | عملیات کشف فسیل‌ها</footer>
+</div>
+
+<script>
+/* بانک سؤال‌ها: برای ویرایش محتوا فقط همین بخش را تغییر دهید. */
+const QUESTIONS = [
+{missionTitle:"مأموریت اول: کشف سرنخ‌ها",missionIntro:"در اولین مرحله باید با مفهوم فسیل و نمونه‌های آن آشنا شوی.",question:"کدام گزینه بهترین تعریف فسیل است؟",options:["باقی‌مانده یا اثر جانداری که از گذشته حفظ شده است","هر سنگی که شکل عجیبی دارد","جانوری که همین امروز مرده است","مواد معدنی تازه"],answer:0,explanation:"آفرین! فسیل به باقی‌مانده یا اثر جاندارانی گفته می‌شود که در گذشته زندگی می‌کرده‌اند و آثار آن‌ها تا امروز حفظ شده است."},
+{missionTitle:"مأموریت اول: کشف سرنخ‌ها",missionIntro:"حالا باید نمونه‌های واقعی آثار جانداران گذشته را شناسایی کنی.",question:"کدام مورد می‌تواند نمونه‌ای از فسیلِ اثر باشد؟",options:["ردپای دایناسور که در سنگ حفظ شده است","یک برگ تازه روی زمین","یک سنگ معمولی","یک شاخه تازه شکسته‌شده"],answer:0,explanation:"درست است! ردپای جانداران گذشته نیز می‌تواند به شکل فسیل حفظ شود. فسیل فقط استخوان و دندان نیست."},
+{missionTitle:"مأموریت دوم: کاوش در لایه‌های زمین",missionIntro:"به لایه‌های زمین وارد می‌شویم تا محل مناسب یافتن فسیل‌ها را کشف کنیم.",question:"فسیل‌ها بیشتر در چه نوع سنگ‌هایی یافت می‌شوند؟",options:["سنگ‌های آذرین","سنگ‌های رسوبی","سنگ‌های آتشفشانی تازه","سنگ‌های مذاب"],answer:1,explanation:"آفرین! بسیاری از فسیل‌ها در سنگ‌های رسوبی یافت می‌شوند؛ زیرا بقایای جانداران می‌توانند زیر لایه‌های رسوب دفن و در گذر زمان حفظ شوند."},
+{missionTitle:"مأموریت دوم: کاوش در لایه‌های زمین",missionIntro:"برای تشکیل فسیل، شرایط محیطی اهمیت زیادی دارد.",question:"چرا دفن سریع بقایای جاندار زیر رسوبات می‌تواند به تشکیل فسیل کمک کند؟",options:["چون باعث رشد دوباره جاندار می‌شود","چون بقایا را از دسترس بسیاری از جانوران و عوامل تخریب دور می‌کند","چون سنگ‌ها را به آب تبدیل می‌کند","چون بقایا را به گیاه تبدیل می‌کند"],answer:1,explanation:"درست است! دفن شدن سریع می‌تواند بقایا را از عوامل تخریب و جانوران دور نگه دارد و فرصت حفظ شدن آن‌ها را افزایش دهد."},
+{missionTitle:"مأموریت سوم: آزمایشگاه نمونه‌ها",missionIntro:"نمونه‌های کشف‌شده را بررسی کن و درباره بخش‌های مختلف بدن جانداران بیاموز.",question:"کدام بخش بدن جانداران معمولاً شانس بیشتری برای حفظ شدن به شکل فسیل دارد؟",options:["پوست نرم","بخش‌های سخت مانند استخوان و صدف","آب بدن","بافت‌های نرم و ظریف"],answer:1,explanation:"آفرین! بخش‌های سخت مانند استخوان و صدف معمولاً بهتر از بافت‌های نرم حفظ می‌شوند؛ البته در شرایط خاص، بخش‌های نرم نیز ممکن است باقی بمانند."},
+{missionTitle:"مأموریت سوم: آزمایشگاه نمونه‌ها",missionIntro:"این بار باید معنای آثار باقی‌مانده از جانداران را بررسی کنی.",question:"اگر نقش یک صدف در سنگ باقی مانده باشد، این نقش چه چیزی را نشان می‌دهد؟",options:["اینکه صدف هیچ‌وقت زنده نبوده است","اینکه در گذشته جانداری در آن محیط زندگی می‌کرده است","اینکه سنگ تازه ساخته شده است","اینکه صدف به گیاه تبدیل شده است"],answer:1,explanation:"درست است! نقش یا اثر باقی‌مانده از صدف می‌تواند نشان دهد که جانداری در گذشته در آن محیط زندگی می‌کرده است."},
+{missionTitle:"مأموریت چهارم: راز زندگی در گذشته",missionIntro:"اکنون زمان آن رسیده است که از یافته‌ها برای شناخت گذشته زمین استفاده کنی.",question:"دانشمندان با بررسی فسیل‌ها چه اطلاعاتی به دست می‌آورند؟",options:["فقط رنگ سنگ‌ها را مشخص می‌کنند","درباره جانداران و محیط زندگی آن‌ها در گذشته اطلاعات کسب می‌کنند","آینده آب‌وهوا را با قطعیت پیش‌بینی می‌کنند","فقط وزن سنگ‌ها را اندازه می‌گیرند"],answer:1,explanation:"عالی است! فسیل‌ها اطلاعات ارزشمندی درباره جانداران گذشته، تغییرات محیط و تاریخ زندگی روی زمین در اختیار دانشمندان قرار می‌دهند."},
+{missionTitle:"مأموریت چهارم: راز زندگی در گذشته",missionIntro:"آخرین پرسش! آیا هر بقایای جانداری به فسیل تبدیل می‌شود؟",question:"آیا هر جانداری که بمیرد، حتماً به فسیل تبدیل می‌شود؟",options:["بله، همه جانداران فسیل می‌شوند","خیر، تشکیل فسیل به شرایط ویژه‌ای نیاز دارد","بله، فقط در یک روز","خیر، چون فسیل وجود ندارد"],answer:1,explanation:"آفرین! فسیل شدن اتفاقی نادر است. شرایطی مانند دفن شدن، نوع بقایا و شرایط محیطی در حفظ شدن آن‌ها نقش دارند."}
+];
+
+let currentIndex=0,score=0,correctCount=0,answered=false;
+const MAX_SCORE=QUESTIONS.length*10;
+const $=id=>document.getElementById(id);
+const faNumber=n=>new Intl.NumberFormat("fa-IR").format(n);
+
+function showScreen(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));$(id).classList.add("active");window.scrollTo({top:0,behavior:"smooth"});}
+function startGame(){currentIndex=0;score=0;correctCount=0;answered=false;showScreen("gameScreen");renderQuestion();}
+
+function renderQuestion(){
+ answered=false;
+ const q=QUESTIONS[currentIndex],mission=Math.floor(currentIndex/2)+1;
+ $("missionCounter").textContent=`مأموریت ${faNumber(mission)} از ${faNumber(Math.ceil(QUESTIONS.length/2))}`;
+ $("missionTitle").textContent=q.missionTitle;$("missionIntro").textContent=q.missionIntro;
+ $("questionNumber").textContent=`پرسش ${faNumber(currentIndex+1)} از ${faNumber(QUESTIONS.length)}`;
+ $("questionText").textContent=q.question;$("scoreValue").textContent=faNumber(score);$("correctValue").textContent=faNumber(correctCount);
+ $("progressText").textContent=`${faNumber(currentIndex)} از ${faNumber(QUESTIONS.length)} پرسش`;
+ $("progressBar").style.width=`${currentIndex/QUESTIONS.length*100}%`;
+ $("feedback").className="feedback hidden";$("feedback").textContent="";$("nextBtn").disabled=true;$("nextBtn").textContent="سؤال بعدی ←";
+ const box=$("options");box.innerHTML="";
+ q.options.forEach((text,index)=>{const b=document.createElement("button");b.type="button";b.className="option";b.textContent=`${faNumber(index+1)}. ${text}`;b.addEventListener("click",()=>selectAnswer(index));box.appendChild(b);});
+}
+
+function selectAnswer(selected){
+ if(answered)return;answered=true;
+ const q=QUESTIONS[currentIndex],right=selected===q.answer;
+ document.querySelectorAll(".option").forEach((b,i)=>{b.disabled=true;if(i===q.answer)b.classList.add("correct");if(i===selected&&!right)b.classList.add("incorrect");});
+ if(right){score+=10;correctCount++;$("feedback").className="feedback success";$("feedback").textContent="🌟 آفرین! پاسخ تو صحیح است. "+q.explanation;}
+ else{$("feedback").className="feedback error";$("feedback").textContent="🔍 این بار پاسخ درست نبود. پاسخ صحیح مشخص شده است. "+q.explanation;}
+ $("scoreValue").textContent=faNumber(score);$("correctValue").textContent=faNumber(correctCount);
+ $("progressText").textContent=`${faNumber(currentIndex+1)} از ${faNumber(QUESTIONS.length)} پرسش`;
+ $("progressBar").style.width=`${(currentIndex+1)/QUESTIONS.length*100}%`;
+ $("nextBtn").disabled=false;$("nextBtn").textContent=currentIndex===QUESTIONS.length-1?"مشاهده نتیجه نهایی 🏆":((currentIndex+1)%2===0?"ادامه مأموریت ←":"سؤال بعدی ←");
+}
+
+function nextQuestion(){if(!answered)return;currentIndex++;if(currentIndex<QUESTIONS.length)renderQuestion();else showResult();}
+function showResult(){
+ showScreen("resultScreen");
+ const wrong=QUESTIONS.length-correctCount,pct=Math.round(score/MAX_SCORE*100);
+ $("finalScore").textContent=`${faNumber(score)} از ${faNumber(MAX_SCORE)}`;
+ $("finalCorrect").textContent=faNumber(correctCount);$("finalWrong").textContent=faNumber(wrong);$("finalPercent").textContent=`${faNumber(pct)}٪`;
+ let medal="🔎",message="مأموریتت تمام شد! با مطالعه بیشتر و شروع دوباره می‌توانی نتیجه بهتری کسب کنی.";
+ if(pct>=90){medal="🥇";message="فوق‌العاده بود! تو یک کاوشگر حرفه‌ای هستی و رازهای فسیل‌ها را به‌خوبی کشف کردی."}
+ else if(pct>=70){medal="🥈";message="آفرین! عملکرد بسیار خوبی داشتی. با کمی مرور می‌توانی به یک کاوشگر حرفه‌ای تبدیل شوی."}
+ else if(pct>=50){medal="🥉";message="تلاش خوبی داشتی! پیشنهاد می‌کنیم توضیحات آموزشی را دوباره مرور کنی."}
+ $("medal").textContent=medal;$("resultMessage").textContent=message;
+}
+
+$("startBtn").addEventListener("click",startGame);
+$("guideBtn").addEventListener("click",()=>showScreen("guideScreen"));
+$("guideBackBtn").addEventListener("click",()=>showScreen("startScreen"));
+$("nextBtn").addEventListener("click",nextQuestion);
+$("restartGameBtn").addEventListener("click",startGame);
+$("playAgainBtn").addEventListener("click",startGame);
+$("homeBtn").addEventListener("click",()=>showScreen("startScreen"));
+</script>
+</body>
+</html>
